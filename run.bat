@@ -1,18 +1,10 @@
 @echo off
-title Student Information System
-
-echo Compiling Student Information System...
-
-javac -cp ".;lib/mysql-connector-j-26.10.0.jar" *.java
-
+cd /d "%~dp0"
+if not exist out mkdir out
+javac -cp "lib\*" -d out src\*.java
 if errorlevel 1 (
-    echo Compilation failed!
-    pause
-    exit /b 1
+  pause
+  exit /b 1
 )
-
-echo Starting Student Information System...
-
-java -cp ".;lib/mysql-connector-j-26.10.0.jar" Main
-
+java -cp "out;lib\*" LoginFrame
 pause
