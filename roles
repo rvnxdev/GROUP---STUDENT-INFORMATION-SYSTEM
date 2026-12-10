@@ -96,3 +96,21 @@ Background (must actually show the campus photo):
 - Card surface: NOT flat white — subtle vertical gradient (#FFFFFF -> #EEF3FB), 4px top accent stripe (#2E62E0 -> #14B8A6), recessed inputs (#F4F7FC fill, 1px #C8D3E6 border, focus border #2E62E0), "Show password", inline red error label, beveled 2D primary button "Sign in to Dashboard" (top highlight line + darker 2px bottom lip, HAND_CURSOR), and footer "Database: deihs_lab_inventory • Single counter account".
 
 Enter submits (getRootPane().setDefaultButton(...)). No infinite background Timers. Return complete LoginFrame.java only.
+
+
+Upgrade the visual depth of the attached DashboardFrame.java only (default package, plain Java Swing + JDBC + MySQL, no Maven, no JavaFX, no OpenGL, no new libraries).
+
+Hard freeze (do NOT alter):
+- Return the complete updated DashboardFrame.java.
+- All SQL queries, table/column names, transactions, drawer logic, sliding-door reveal, CratePreviewBox, and method signatures (refreshOverview, openReceiptForLoan).
+- Exact layout/format: 240px navy sidebar (#131F3B), DB.loadLogo, 4 wrapped branch buttons with exact labels, CratePreviewBox, "SIGN IN AS: " + signedInUser, campus-photo header strip with Quick Borrow & Shift Handover, 4 KPI tiles, Needs Attention, Recent History (Audit Logs).
+- Projector readability at 1366x768. No dark mode. No new Timers.
+
+Faux-3D / layered 2D depth upgrades only:
+1. KPI tiles: offset rounded backplate (+4px X, +5px Y, rgba 15,23,42,32), vertical gradient fill (#FFFFFF -> #EFF4FC), 1px border (#CFD9EA), 1px inner top highlight (white, alpha 180), 4px colored left accent bar (green Available, blue On Loan, amber Low Stock, red Overdue), subtle bottom lip.
+2. Section cards (Needs Attention, Recent History): same offset backplate (+4px X, +5px Y, rgba 15,23,42,26), crisp 1px #D3DCEA border, tinted header strip (#F3F6FC) with 1px bottom divider.
+3. Sidebar branch buttons: recessed dark pill fill (#1B2B4E), 1px top highlight (rgba 255,255,255,35), 2px darker bottom lip (#0B1326); active button gets bright blue gradient (#2E62E0 -> #234EC2) + 3px cyan/light-blue left edge.
+4. Action buttons (Quick Borrow, Shift Handover, drawer primary actions): subtle vertical gradient + 1px top highlight + 2px darker bottom lip + HAND_CURSOR.
+5. Tables (overview + drawers): 30px row height, no vertical grid lines, #E6ECF5 horizontal lines, #EEF2FA bold header (#2D3A54), #DCE8FF selection (#131F3B text). Needs Attention col 0 badge tint (OVERDUE #FEE2E2/#B91C1C, LOW STOCK #FEF3C7/#92400E). Recent History right-aligned Qty + tinted Action.
+6. Sliding drawers: 3px dark left seam shadow where the drawer meets the 240px sidebar, plus clean 1px #D5DFEE borders on scroll panes.
+
