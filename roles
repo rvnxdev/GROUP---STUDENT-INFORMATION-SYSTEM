@@ -74,3 +74,25 @@ Behavior:
 • On mismatch: show inline error, clear password field, focus password field.
 • main(): call DB.setupLookAndFeel() then launch LoginFrame on SwingUtilities.invokeLater.
 • No infinite background Timers.
+Rewrite LoginFrame.java only (default package, plain Java Swing, no Maven, no JavaFX, no new libraries).
+
+Existing hooks (do not change):
+- DB.setupLookAndFeel()
+- DB.loadLogo(96)
+- On valid login ("custodian".equalsIgnoreCase(user) && "deihs2026".equals(pass)):
+  new DashboardFrame("Custodian").setVisible(true); dispose();
+
+Window:
+- Title: "DEIHS School Asset Borrowing — Sign In"
+- EXIT_ON_CLOSE, size 1024x640, minimum 880x540, maximized with JFrame.MAXIMIZED_BOTH.
+
+Background (must actually show the campus photo):
+- Cover-crop assets/school_bg.jpg across the whole frame (safe fallback to #131F3B).
+- Use a directional left-to-right scrim: darker on the left (rgba 12,21,42,195) fading to lighter on the right (rgba 12,21,42,95) so the building is clearly visible behind/around the card.
+
+2D layered volume (crisp layered panels, no 3D/OpenGL):
+- Left column: DB.loadLogo(96), "DASMARIÑAS EAST INTEGRATED HIGH SCHOOL", "School Asset Borrowing System", short subtitle constrained to max width 420px so zero words clip (fix the cut-off "cust..." line), and 3 pill rows (01, 02, 03) in translucent navy (#101B34, alpha 190) with a 1px border (#FFFFFF, alpha 35). Do NOT claim overdue borrower blocking.
+- Right column: offset 2D backplate behind the card (+8px X, +10px Y, rounded, rgba 7,12,26,130) + soft border so the card lifts off the photo.
+- Card surface: NOT flat white — subtle vertical gradient (#FFFFFF -> #EEF3FB), 4px top accent stripe (#2E62E0 -> #14B8A6), recessed inputs (#F4F7FC fill, 1px #C8D3E6 border, focus border #2E62E0), "Show password", inline red error label, beveled 2D primary button "Sign in to Dashboard" (top highlight line + darker 2px bottom lip, HAND_CURSOR), and footer "Database: deihs_lab_inventory • Single counter account".
+
+Enter submits (getRootPane().setDefaultButton(...)). No infinite background Timers. Return complete LoginFrame.java only.
