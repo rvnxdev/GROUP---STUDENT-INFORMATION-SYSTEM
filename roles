@@ -52,3 +52,25 @@ CREATE TABLE instructors (
     last_name VARCHAR(50) NOT NULL,
     department VARCHAR(100)
 );
+DB.java already exists (default package) with DB.getConnection(), DB.esc(String), DB.loadLogo(int), and DB.setupLookAndFeel().
+DashboardFrame.java already exists and is opened via new DashboardFrame("Custodian").setVisible(true).
+Do not regenerate DB.java or DashboardFrame.java, and do not add a users table.
+Send LoginFrame.java only (default package, plain Java Swing, no Maven, no JavaFX).
+Window & background:
+• Title: "DEIHS School Asset Borrowing — Sign In"
+• EXIT_ON_CLOSE, size 1024x640, minimum 880x540, maximized on open with JFrame.MAXIMIZED_BOTH (keep OS window controls).
+• Full-bleed cover-cropped assets/school_bg.jpg (safe fallback to solid #131F3B if missing) with a dark navy gradient scrim.
+Layout (centered 2-column shell):
+• Left column: DB.loadLogo(96), "DASMARIÑAS EAST INTEGRATED HIGH SCHOOL", title "School Asset Borrowing System", short counter summary, and 3 numbered lines:
+01 Live stock counts backed by MySQL transactions
+02 Printable custody slips and shift handover summaries
+03 Full and partial returns with append-only stock logs
+(Do not claim overdue borrower blocking.)
+• Right column: rounded white card (#FFFFFF, 1px #D6DCE8 border) with "PROPERTY DESK", "Custodian Sign In", Username field, JPasswordField, "Show password" checkbox, inline red error label (no JOptionPane), primary button "Sign in to Dashboard" (#2E62E0, hover #2250C4, HAND_CURSOR), and footer "Database: deihs_lab_inventory • Single counter account".
+Behavior:
+• Enter submits (getRootPane().setDefaultButton(...)).
+• Hardcoded check: "custodian".equalsIgnoreCase(user) && "deihs2026".equals(pass).
+• On match: open new DashboardFrame("Custodian").setVisible(true) and dispose().
+• On mismatch: show inline error, clear password field, focus password field.
+• main(): call DB.setupLookAndFeel() then launch LoginFrame on SwingUtilities.invokeLater.
+• No infinite background Timers.
