@@ -443,7 +443,7 @@ public class LoginFrame extends JFrame {
         BackgroundPanel() {
             setBackground(NAVY);
             try {
-                File image = new File("assets/school_bg.jpg");
+                File image = new File("assets/school_bg.png");
                 if (image.isFile()) campus = ImageIO.read(image);
             } catch (Exception ignored) {
                 campus = null;
